@@ -1,0 +1,15 @@
+# Terraform state files
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Local variables (may contain personal IDs)
+terraform.tfvars
+
+# Lock file
+.terraform.lock.hcl
+
+# Keys
+*.pem
+*.key
+key.json
