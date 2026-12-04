@@ -12,12 +12,12 @@ provider "yandex" {
   zone      = "ru-central1-a"
 }
 
-# 1. Пустая VPC
+
 resource "yandex_vpc_network" "vpc" {
   name = "hw-network"
 }
 
-# 2. Публичная подсеть
+
 resource "yandex_vpc_subnet" "public" {
   name           = "public"
   zone           = "ru-central1-a"
@@ -25,13 +25,13 @@ resource "yandex_vpc_subnet" "public" {
   v4_cidr_blocks = ["192.168.10.0/24"]
 }
 
-# NAT-инстанс (фиксированный IP 192.168.10.254)
+
 resource "yandex_compute_instance" "nat" {
   name        = "nat-instance"
   platform_id = "standard-v3"
   zone        = "ru-central1-a"
 
-  # Разрешаем Terraform останавливать ВМ для обновления конфигурации
+  
   allow_stopping_for_update = true
 
   resources {
@@ -57,7 +57,7 @@ resource "yandex_compute_instance" "nat" {
   }
 }
 
-# 3. Приватная подсеть
+
 resource "yandex_vpc_subnet" "private" {
   name           = "private"
   zone           = "ru-central1-a"
@@ -66,7 +66,7 @@ resource "yandex_vpc_subnet" "private" {
   route_table_id = yandex_vpc_route_table.private_rt.id
 }
 
-# Таблица маршрутизации для приватной подсети
+
 resource "yandex_vpc_route_table" "private_rt" {
   name       = "private-route-table"
   network_id = yandex_vpc_network.vpc.id
@@ -77,7 +77,7 @@ resource "yandex_vpc_route_table" "private_rt" {
   }
 }
 
-# Публичная тестовая ВМ
+
 resource "yandex_compute_instance" "public_vm" {
   name        = "public-vm"
   platform_id = "standard-v3"
@@ -105,7 +105,7 @@ resource "yandex_compute_instance" "public_vm" {
   }
 }
 
-# Приватная тестовая ВМ (без публичного IP)
+
 resource "yandex_compute_instance" "private_vm" {
   name        = "private-vm"
   platform_id = "standard-v3"
