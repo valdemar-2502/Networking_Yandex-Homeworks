@@ -23,6 +23,46 @@
  - Создать route table. Добавить статический маршрут, направляющий весь исходящий трафик private сети в NAT-инстанс.
  - Создать в этой приватной подсети виртуалку с внутренним IP, подключиться к ней через виртуалку, созданную ранее, и убедиться, что есть доступ к интернету.
 
+## Решение:
+
+1. Создать пустую VPC. Выбрать зону.
+
+![Networking](https://github.com/valdemar-2502/Networking_Yandex-Homeworks/blob/main/screenshots/01.png)
+![Networking](https://github.com/valdemar-2502/Networking_Yandex-Homeworks/blob/main/screenshots/02.png)
+![Networking](https://github.com/valdemar-2502/Networking_Yandex-Homeworks/blob/main/screenshots/03.png)
+![Networking](https://github.com/valdemar-2502/Networking_Yandex-Homeworks/blob/main/screenshots/04.png)
+![Networking](https://github.com/valdemar-2502/Networking_Yandex-Homeworks/blob/main/screenshots/09.png)
+
+![Networking](https://github.com/valdemar-2502/Networking_Yandex-Homeworks/blob/main/screenshots/08.png)
+
+2. Публичная подсеть.
+
+ - Создать в VPC subnet с названием public, сетью 192.168.10.0/24.
+ - Создать в этой подсети NAT-инстанс, присвоив ему адрес 192.168.10.254. В качестве image_id использовать fd80mrhj8fl2oe87o4e1.
+ - Создать в этой публичной подсети виртуалку с публичным IP, подключиться к ней и убедиться, что есть доступ к интернету.
+
+![Networking](https://github.com/valdemar-2502/Networking_Yandex-Homeworks/blob/main/screenshots/05.png)
+![Networking](https://github.com/valdemar-2502/Networking_Yandex-Homeworks/blob/main/screenshots/10.png)
+
+3. Приватная подсеть.
+ - Создать в VPC subnet с названием private, сетью 192.168.20.0/24.
+ - Создать route table. Добавить статический маршрут, направляющий весь исходящий трафик private сети в NAT-инстанс.
+ - Создать в этой приватной подсети виртуалку с внутренним IP, подключиться к ней через виртуалку, созданную ранее, и убедиться, что есть доступ к интернету.
+
+![Networking](https://github.com/valdemar-2502/Networking_Yandex-Homeworks/blob/main/screenshots/06.png)
+![Networking](https://github.com/valdemar-2502/Networking_Yandex-Homeworks/blob/main/screenshots/07.png)
+![Networking](https://github.com/valdemar-2502/Networking_Yandex-Homeworks/blob/main/screenshots/11.png)
+![Networking](https://github.com/valdemar-2502/Networking_Yandex-Homeworks/blob/main/screenshots/12.png)
+![Networking](https://github.com/valdemar-2502/Networking_Yandex-Homeworks/blob/main/screenshots/13.png)
+
+
+## Манифесты:
+[main.tf](https://github.com/valdemar-2502/Networking_Yandex-Homeworks/blob/main/main.tf)
+
+[variables.tf](https://github.com/valdemar-2502/Networking_Yandex-Homeworks/blob/main/variables.tf)
+
+
+
 Resource Terraform для Yandex Cloud:
 
 - [VPC subnet](https://registry.terraform.io/providers/yandex-cloud/yandex/latest/docs/resources/vpc_subnet).
